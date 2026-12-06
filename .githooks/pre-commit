@@ -3,9 +3,15 @@
 # Skip once with: git commit --no-verify
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
-if [ ! -x .lua/bin/busted ] || [ ! -x .lua/bin/luacheck ]; then
-    echo "pre-commit: no Lua toolchain in .lua/. See \"Tests and lint\" in AGENTS.md." >&2
+if [ ! -x .lua/bin/luacheck ]; then
+    echo "pre-commit: no luacheck in .lua/bin. See \"Tests and lint\" in AGENTS.md." >&2
     exit 1
 fi
 
-.lua/bin/luacheck -q src spec && .lua/bin/busted -o utfTerminal
+.lua/bin/luacheck -q src spec || exit 1
+
+if [ -x .lua/bin/busted ]; then
+    .lua/bin/busted -o utfTerminal
+else
+    echo "pre-commit: no busted in .lua/bin, skipping tests. CI runs them." >&2
+fi
