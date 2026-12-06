@@ -439,7 +439,7 @@ end
 function Actions:PrintUsage()
     self:Print("ABS Slash commands")
     self:Print("/abs save <set> - Saves your current action bar setup under the given <set>")
-    self:Print("/abs restore <set> - Restores the saved <set>")
+    self:Print("/abs restore <set> - Restores the saved <set>. /abs load <set> does the same")
     self:Print("/abs delete <set> - Deletes the saved <set>")
     self:Print("/abs list - Lists all saved sets")
     self:Print("/abs alias <spell|item|mount> <group> <id> [id...] - Adds IDs to an alias group")

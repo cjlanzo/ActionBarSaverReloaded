@@ -24,6 +24,17 @@ for _, client in ipairs(wow.clients) do
             assert.are.same({ "Saved set 'test'!" }, game:messages())
         end)
 
+        it("restores a set with load", function()
+            game.bar[1] = { type = "spell", id = 100 }
+
+            game:slash("save test")
+            game:clearBar()
+            game:slash("load test")
+
+            assert.are.same({ [1] = { type = "spell", id = 100 } }, game.bar)
+            assert.are.same({ "Saved set 'test'!", "Restored set 'test'" }, game:messages())
+        end)
+
         describe("save and restore", function()
             it("restores spells, items, macros and equipment sets to their slots", function()
                 game.bar[1] = { type = "spell", id = 100 }

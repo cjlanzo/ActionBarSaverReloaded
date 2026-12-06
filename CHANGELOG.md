@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `/abs load <set>` now works as well as `/abs restore <set>`.
+
 ## 2.2.0
 
 - `/absr` now works as well as `/abs`. On French clients, `/abs` is the game's `/afk` command, so use `/absr` there.
