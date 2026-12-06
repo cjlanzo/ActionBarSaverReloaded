@@ -27,18 +27,25 @@ Clients differ in which WoW APIs they have. All of those differences live in `sr
 
 Run both before calling a change done. A pre-commit hook in `.githooks/` runs them on every commit; turn it on once per clone with `git config core.hooksPath .githooks`. CI runs them again on every push and pull request (`.github/workflows/test.yml`).
 
-One-time setup: a local Lua 5.1 toolchain in `.lua/`, which git ignores.
+Tools live in `.lua/`, which git ignores.
+
+On Windows, lint locally and let CI run the tests. busted needs a C compiler to install there, so skip it. Download the standalone `luacheck.exe` (no Lua or compiler needed) and run it:
+
+```sh
+mkdir -p .lua/bin
+curl -sSL -o .lua/bin/luacheck.exe https://github.com/lunarmodules/luacheck/releases/download/v1.2.0/luacheck.exe
+.lua/bin/luacheck src spec
+```
+
+Then push and check the Test workflow for busted. The pre-commit hook skips busted when `.lua/` doesn't have it.
+
+On macOS and Linux, install a local Lua 5.1 toolchain and run both:
 
 ```sh
 pip install hererocks   # or use a virtualenv
 hererocks .lua -l5.1 -rlatest --no-readline
 .lua/bin/luarocks install busted
 .lua/bin/luarocks install luacheck
-```
-
-Then run:
-
-```sh
 .lua/bin/luacheck src spec
 .lua/bin/busted
 ```
