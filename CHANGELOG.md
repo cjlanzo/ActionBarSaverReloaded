@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.3.0
 
 - `/abs load <set>` now works as well as `/abs restore <set>`.
 
