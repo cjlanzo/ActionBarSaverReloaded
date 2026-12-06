@@ -18,6 +18,7 @@ function ABS:OnInitialize()
     self.commands = {
         save    = self.actions.SaveSet,
         restore = self.actions.RestoreSet,
+        load    = self.actions.RestoreSet,
         delete  = self.actions.DeleteSet,
         list    = self.actions.ListSets,
         alias   = self.actions.Alias,
